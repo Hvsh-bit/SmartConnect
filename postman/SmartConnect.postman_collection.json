@@ -1,0 +1,1931 @@
+{
+  "info": {
+    "name": "SmartConnect · Evaluación IV",
+    "description": "Selecciona un entorno con base_url, demo_password y reader_key. Ejecuta Demostración en orden. Para el vencimiento, ejecuta cada petición por separado y espera hasta la fecha emitida antes del canje.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Demostración",
+      "item": [
+        {
+          "name": "Información pública",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/info/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Proyecto\", () => pm.expect(pm.response.json().proyecto).to.eql(\"SmartConnect\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Protegido sin JWT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/intentos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ruta inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/ruta-inexistente/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Iniciar sesión · admin_demo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin_demo\",\n  \"password\": \"{{demo_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"jwt_admin\", pm.response.json().access);",
+                  "pm.environment.set(\"refresh_admin\", pm.response.json().refresh);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Iniciar sesión · propietario_demo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"propietario_demo\",\n  \"password\": \"{{demo_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"jwt_propietario\", pm.response.json().access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Iniciar sesión · trabajador_demo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"trabajador_demo\",\n  \"password\": \"{{demo_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"jwt_trabajador\", pm.response.json().access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Iniciar sesión · residente_demo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"residente_demo\",\n  \"password\": \"{{demo_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"jwt_residente\", pm.response.json().access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Renovar JWT de administración",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/refresh/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_admin}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"jwt_admin\", pm.response.json().access);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Descubrir portón y puerta de la demostración",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/?page_size=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const puertas = pm.response.json().results;",
+                  "pm.environment.set(\"vehicular\", puertas.find(p => p.nombre === \"Portón vehicular\").id);",
+                  "pm.environment.set(\"peatonal\", puertas.find(p => p.nombre === \"Puerta peatonal\").id);",
+                  "pm.environment.set(\"terreno_demo\", puertas.find(p => p.nombre === \"Portón vehicular\").terreno);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Maestro terrenos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/terrenos/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Maestro viviendas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/viviendas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"vivienda_demo\", pm.response.json().results.find(v => v.nombre === \"Casa Demo 01\").id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Maestro personas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/personas/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRUD · Crear persona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/personas/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Persona de prueba Postman\",\n  \"terreno\": \"{{terreno_demo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"persona_temporal\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRUD · Consultar persona",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/personas/{{persona_temporal}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRUD · Modificar persona",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/personas/{{persona_temporal}}/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Persona de prueba editada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Asignar persona a la vivienda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/asignaciones/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {{persona_temporal}},\n  \"vivienda\": {{vivienda_demo}},\n  \"rol\": \"arrendatario\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"asignacion_temporal\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rechazar asignación duplicada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/asignaciones/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {{persona_temporal}},\n  \"vivienda\": {{vivienda_demo}},\n  \"rol\": \"arrendatario\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar asignación",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/asignaciones/{{asignacion_temporal}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CRUD · Eliminar persona",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/personas/{{persona_temporal}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/personas/{{persona_temporal}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Página 1 histórica ascendente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_trabajador}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/?page=1&ordering=id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const p = pm.response.json();",
+                  "pm.test(\"Diez filas y una página siguiente\", () => {pm.expect(p.results).to.have.lengthOf(10); pm.expect(p.next).to.be.a(\"string\");});",
+                  "pm.environment.set(\"ultimo_primera\", p.results[p.results.length - 1].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Página 2 histórica ascendente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_trabajador}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/?page=2&ordering=id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const p = pm.response.json();",
+                  "pm.test(\"IDs posteriores a la primera página\", () => pm.expect(p.results[0].id).to.be.above(Number(pm.environment.get(\"ultimo_primera\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Página 1 histórica descendente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_trabajador}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/?page=1&ordering=-id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const filas = pm.response.json().results;",
+                  "pm.test(\"Primer ID mayor que el segundo\", () => pm.expect(filas[0].id).to.be.above(filas[1].id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UID con JWT de residente se rechaza",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_residente}}"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/uid/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"uid\": \"DEMO-ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UID permitido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Lector lector-demo:{{reader_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/uid/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"uid\": \"DEMO-ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"permitido\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · UID permitido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"uid\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"permitido\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UID denegado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Lector lector-demo:{{reader_key}}"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/uid/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"uid\": \"DEMO-BLOQUEADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);",
+                  "pm.test(\"Rechazo sin datos personales\", () => pm.expect(pm.response.json()).not.to.have.property(\"persona\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · UID denegado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"uid\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Móvil permitido · trabajador sin vivienda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_trabajador}}"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/movil/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"permitido\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · Móvil permitido · trabajador sin vivienda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"movil\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"permitido\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Móvil denegado · puerta sin permiso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_trabajador}}"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/movil/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{peatonal}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);",
+                  "pm.test(\"Rechazo sin datos personales\", () => pm.expect(pm.response.json()).not.to.have.property(\"persona\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · Móvil denegado · puerta sin permiso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"movil\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fijar duración inicial de 30 minutos",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/terrenos/{{terreno_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente sin autoridad para emitir",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_residente}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"nombre_invitado\": \"Camila Soto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Emitir invitación de 30 minutos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"nombre_invitado\": \"Camila Soto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Plazo inicial\", () => pm.expect(pm.response.json().duracion_minutos).to.eql(30));",
+                  "pm.environment.set(\"codigo_qr_demo\", pm.response.json().codigo_qr);",
+                  "pm.environment.set(\"invitacion_demo\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cambiar predeterminado a 45 minutos",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/terrenos/{{terreno_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 45\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Emitir invitación nueva a 45 minutos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"nombre_invitado\": \"Camila Soto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Plazo predeterminado actualizado\", () => pm.expect(pm.response.json().duracion_minutos).to.eql(45));",
+                  "pm.environment.set(\"codigo_revocacion\", pm.response.json().codigo_qr);",
+                  "pm.environment.set(\"invitacion_revocable\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ajuste fuera del permiso",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 75\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duración inválida",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ajustar invitación vigente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 75\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Duración modificada\", () => pm.expect(pm.response.json().duracion_minutos).to.eql(75));",
+                  "pm.test(\"Conserva el código\", () => pm.expect(pm.response.json().codigo_qr).to.eql(pm.environment.get(\"codigo_qr_demo\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Descargar imagen QR autorizada",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_demo}}/qr/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Imagen PNG\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"image/png\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Imagen QR fuera del permiso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_residente}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_demo}}/qr/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "QR denegado · puerta equivocada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/invitacion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{peatonal}},\n  \"codigo_qr\": \"{{codigo_qr_demo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);",
+                  "pm.test(\"Rechazo sin datos personales\", () => pm.expect(pm.response.json()).not.to.have.property(\"persona\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · QR denegado · puerta equivocada",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"qr\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "QR permitido · invitación vigente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/invitacion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"codigo_qr\": \"{{codigo_qr_demo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"permitido\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · QR permitido · invitación vigente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"qr\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"permitido\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "QR denegado · segundo canje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/invitacion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"codigo_qr\": \"{{codigo_qr_demo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);",
+                  "pm.test(\"Rechazo sin datos personales\", () => pm.expect(pm.response.json()).not.to.have.property(\"persona\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · QR denegado · segundo canje",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"qr\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invitación consumida conserva su estado",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revocar invitación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_revocable}}/revocar/",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "QR denegado · revocación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/invitacion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"codigo_qr\": \"{{codigo_revocacion}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);",
+                  "pm.test(\"Rechazo sin datos personales\", () => pm.expect(pm.response.json()).not.to.have.property(\"persona\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · QR denegado · revocación",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"qr\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "QR denegado · código desconocido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/invitacion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"codigo_qr\": \"codigo-inexistente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Decisión del ingreso\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);",
+                  "pm.test(\"Rechazo sin datos personales\", () => pm.expect(pm.response.json()).not.to.have.property(\"persona\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Persistencia · QR denegado · código desconocido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Medio persistido\", () => pm.expect(pm.response.json().medio).to.eql(\"qr\"));",
+                  "pm.test(\"Decisión persistida\", () => pm.expect(pm.response.json().resultado).to.eql(\"denegado\"));",
+                  "pm.test(\"ID y hora persistidos\", () => {const i = pm.response.json(); pm.expect(i.id).to.eql(Number(pm.environment.get(\"intento_reciente\"))); pm.expect(i.fecha).to.be.a(\"string\");});",
+                  "pm.test(\"Historial sin código QR\", () => pm.expect(pm.response.json()).not.to.have.property(\"codigo_qr\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auditoría de duraciones",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/cambios-duracion/?ordering=-fecha"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restaurar duración de demostración",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/terrenos/{{terreno_demo}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vencimiento con espera",
+      "description": "Ejecuta Demostración primero para llenar el entorno de sesión. Haz el canje después de vence_en.",
+      "item": [
+        {
+          "name": "Emitir una invitación para vencer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_propietario}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"nombre_invitado\": \"Camila Soto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"codigo_vencimiento\", pm.response.json().codigo_qr);",
+                  "pm.environment.set(\"invitacion_vencimiento\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reducir el plazo a 1 minuto desde la emisión",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/invitaciones/{{invitacion_vencimiento}}/duracion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duracion_minutos\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Canjear después de vence_en",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/accesos/invitacion/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acceso\": {{vehicular}},\n  \"codigo_qr\": \"{{codigo_vencimiento}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Vencimiento aplicado\", () => pm.expect(pm.response.json().motivo).to.eql(\"Invitación vencida\"));",
+                  "pm.environment.set(\"intento_reciente\", pm.response.json().intento_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Evidencia del vencimiento",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_admin}}"
+              }
+            ],
+            "url": "{{base_url}}/api/intentos/{{intento_reciente}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Motivo registrado\", () => pm.expect(pm.response.json().motivo).to.eql(\"Invitación vencida\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

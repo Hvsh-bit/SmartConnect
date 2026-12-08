@@ -1,0 +1,111 @@
+erDiagram
+    AUTH_USER o|--o| PERSONA : "cuenta opcional"
+    AUTH_USER ||--o{ CAMBIO_DURACION : "registra"
+    PERSONA ||--o{ TERRENO : "administra"
+    PERSONA ||--o{ VINCULO_TERRENO : "participa"
+    TERRENO ||--o{ VINCULO_TERRENO : "contiene miembros"
+    TERRENO ||--o{ VIVIENDA : "contiene"
+    TERRENO ||--o{ ACCESO : "contiene"
+    PERSONA ||--o{ OCUPACION : "ocupa"
+    VIVIENDA ||--o{ OCUPACION : "tiene ocupantes"
+    PERSONA ||--o{ AUTORIZACION : "recibe"
+    ACCESO ||--o{ AUTORIZACION : "permite"
+    PERSONA ||--o{ CREDENCIAL_RFID : "posee"
+    ACCESO ||--o{ LECTOR : "asocia"
+    PERSONA ||--o{ INVITACION : "solicita"
+    ACCESO ||--o{ INVITACION : "habilita"
+    ACCESO ||--o{ INTENTO : "recibe"
+    PERSONA o|--o{ INTENTO : "identifica titular"
+    PERSONA o|--o{ INTENTO : "identifica solicitante"
+    INVITACION o|--o{ INTENTO : "registra canje"
+    TERRENO ||--o{ CAMBIO_DURACION : "audita"
+    INVITACION o|--o{ CAMBIO_DURACION : "audita ajuste individual"
+
+    PERSONA {
+        bigint id PK
+        int usuario_id FK, UK
+        string nombre
+        bool activo
+    }
+    TERRENO {
+        bigint id PK
+        bigint administrador_id FK
+        string nombre
+        int duracion_invitaciones
+    }
+    VINCULO_TERRENO {
+        bigint id PK
+        bigint persona_id FK
+        bigint terreno_id FK
+        string rol
+    }
+    VIVIENDA {
+        bigint id PK
+        bigint terreno_id FK
+        string nombre
+    }
+    OCUPACION {
+        bigint id PK
+        bigint persona_id FK
+        bigint vivienda_id FK
+        string rol
+    }
+    ACCESO {
+        bigint id PK
+        bigint terreno_id FK
+        string nombre
+        bool activo
+    }
+    AUTORIZACION {
+        bigint id PK
+        bigint persona_id FK
+        bigint acceso_id FK
+        bool activo
+        bool puede_invitar
+    }
+    CREDENCIAL_RFID {
+        bigint id PK
+        bigint persona_id FK
+        string uid UK
+        string estado
+    }
+    LECTOR {
+        bigint id PK
+        bigint acceso_id FK
+        string identificador UK
+        string clave_hash
+        bool activo
+    }
+    INVITACION {
+        bigint id PK
+        bigint solicitante_id FK
+        bigint acceso_id FK
+        string nombre_invitado
+        string codigo_qr UK
+        datetime creada_en
+        int duracion_minutos
+        datetime vence_en
+        datetime usada_en
+        datetime revocada_en
+    }
+    INTENTO {
+        bigint id PK
+        bigint acceso_id FK
+        bigint persona_id FK
+        bigint invitacion_id FK
+        bigint solicitante_id FK
+        string nombre_invitado
+        datetime fecha
+        string medio
+        string resultado
+        string motivo
+    }
+    CAMBIO_DURACION {
+        bigint id PK
+        bigint terreno_id FK
+        bigint invitacion_id FK
+        int actor_id FK
+        int anterior
+        int nueva
+        datetime fecha
+    }
