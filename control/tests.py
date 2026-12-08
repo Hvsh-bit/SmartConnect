@@ -19,9 +19,15 @@ from .models import (
 
 @override_settings(DEBUG=False)
 class PublicApiTests(APITestCase):
+    def test_root_redirects_to_public_info(self):
+        response = self.client.get("/")
+        self.assertRedirects(response, "/api/info/")
+
     def test_info_is_public_json_object(self):
         response = self.client.get("/api/info/")
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["Content-Type"], "application/json; charset=utf-8")
+        self.assertIn("Programación Back End".encode("utf-8"), response.content)
         self.assertEqual(response.json()["proyecto"], "SmartConnect")
         self.assertEqual(response.json()["asignatura"], "Programación Back End")
         self.assertIsInstance(response.json()["autor"], list)

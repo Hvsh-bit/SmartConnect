@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.http import JsonResponse
 from django.urls import include, path
+from django.views.generic.base import RedirectView
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -48,7 +49,8 @@ def handler500(request):
 
 
 urlpatterns = [
-    path("api/info/", info),
+    path("", RedirectView.as_view(pattern_name="api-info")),
+    path("api/info/", info, name="api-info"),
     path("api/token/", Login.as_view()),
     path("api/token/refresh/", Renovar.as_view()),
     path("api/", include("control.urls")),
