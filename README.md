@@ -66,4 +66,4 @@ La API pública de demostración está disponible en [https://35.90.88.226/api/i
 
 Usa `base_url=https://35.90.88.226` en la colección para consumir la API remota. En el Mac preparado, el archivo local `.env.aws` contiene los valores `demo_password` y `reader_key` de ese entorno. La ejecución local usa las credenciales de `.env`.
 
-El proyecto se gestiona en el [repositorio privado de GitHub](https://github.com/Hvsh-bit/SmartConnect).
+El proyecto se gestiona en el [repositorio público de GitHub](https://github.com/Hvsh-bit/SmartConnect).
