@@ -1,0 +1,1417 @@
+{
+  "entorno": "http://127.0.0.1:8765",
+  "solicitudes": 60,
+  "aserciones": 122,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "escenario": "Información pública",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/info/",
+      "identidad": "pública",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "autor": [
+          "Harold Concha"
+        ],
+        "asignatura": "Programación Back End",
+        "proyecto": "SmartConnect",
+        "descripcion": "API de control de ingreso por UID, móvil e invitación QR.",
+        "version": "1.0"
+      }
+    },
+    {
+      "escenario": "Protegido sin JWT",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/",
+      "identidad": "pública",
+      "cuerpo": null,
+      "estado_http": 401,
+      "respuesta": {
+        "detail": "Las credenciales de autenticación no se proveyeron."
+      }
+    },
+    {
+      "escenario": "Ruta inexistente",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/ruta-inexistente/",
+      "identidad": "pública",
+      "cuerpo": null,
+      "estado_http": 404,
+      "respuesta": {
+        "detail": "Ruta no encontrada."
+      }
+    },
+    {
+      "escenario": "Iniciar sesión · admin_demo",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/token/",
+      "identidad": "pública",
+      "cuerpo": {
+        "username": "admin_demo",
+        "password": "[oculto]"
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "refresh": "[oculto]",
+        "access": "[oculto]"
+      }
+    },
+    {
+      "escenario": "Iniciar sesión · propietario_demo",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/token/",
+      "identidad": "pública",
+      "cuerpo": {
+        "username": "propietario_demo",
+        "password": "[oculto]"
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "refresh": "[oculto]",
+        "access": "[oculto]"
+      }
+    },
+    {
+      "escenario": "Iniciar sesión · trabajador_demo",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/token/",
+      "identidad": "pública",
+      "cuerpo": {
+        "username": "trabajador_demo",
+        "password": "[oculto]"
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "refresh": "[oculto]",
+        "access": "[oculto]"
+      }
+    },
+    {
+      "escenario": "Iniciar sesión · residente_demo",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/token/",
+      "identidad": "pública",
+      "cuerpo": {
+        "username": "residente_demo",
+        "password": "[oculto]"
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "refresh": "[oculto]",
+        "access": "[oculto]"
+      }
+    },
+    {
+      "escenario": "Renovar JWT de administración",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/token/refresh/",
+      "identidad": "pública",
+      "cuerpo": {
+        "refresh": "[oculto]"
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "access": "[oculto]"
+      }
+    },
+    {
+      "escenario": "Descubrir portón y puerta de la demostración",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/accesos/?page_size=50",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 2,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "nombre": "Portón vehicular",
+            "terreno": 1,
+            "activo": true
+          },
+          {
+            "id": 2,
+            "nombre": "Puerta peatonal",
+            "terreno": 1,
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "Maestro terrenos",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/terrenos/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "nombre": "Condominio Demo",
+            "administrador": 1,
+            "duracion_invitaciones": 30
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "Maestro viviendas",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/viviendas/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 2,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "nombre": "Casa Demo 01",
+            "terreno": 1
+          },
+          {
+            "id": 2,
+            "nombre": "Casa Demo 02",
+            "terreno": 1
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "Maestro personas",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/personas/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 5,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "nombre": "Administradora Demo",
+            "activo": true
+          },
+          {
+            "id": 2,
+            "nombre": "Propietario Demo",
+            "activo": true
+          },
+          {
+            "id": 3,
+            "nombre": "Residente Demo",
+            "activo": true
+          },
+          {
+            "id": 4,
+            "nombre": "Trabajador Demo",
+            "activo": true
+          },
+          {
+            "id": 5,
+            "nombre": "Operadora Demo",
+            "activo": true
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "CRUD · Crear persona",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/personas/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "nombre": "Persona de prueba Postman",
+        "terreno": "1"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "id": 101,
+        "nombre": "Persona de prueba Postman",
+        "activo": true
+      }
+    },
+    {
+      "escenario": "CRUD · Consultar persona",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/personas/101/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 101,
+        "nombre": "Persona de prueba Postman",
+        "activo": true
+      }
+    },
+    {
+      "escenario": "CRUD · Modificar persona",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/personas/101/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "nombre": "Persona de prueba editada"
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "id": 101,
+        "nombre": "Persona de prueba editada",
+        "activo": true
+      }
+    },
+    {
+      "escenario": "Asignar persona a la vivienda",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/asignaciones/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "persona": 101,
+        "vivienda": 1,
+        "rol": "arrendatario"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "id": 97,
+        "persona": 101,
+        "vivienda": 1,
+        "rol": "arrendatario"
+      }
+    },
+    {
+      "escenario": "Rechazar asignación duplicada",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/asignaciones/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "persona": 101,
+        "vivienda": 1,
+        "rol": "arrendatario"
+      },
+      "estado_http": 400,
+      "respuesta": {
+        "detail": "El registro ya existe o la relación dejó de estar disponible."
+      }
+    },
+    {
+      "escenario": "Eliminar asignación",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:8765/api/asignaciones/97/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 204,
+      "respuesta": null
+    },
+    {
+      "escenario": "CRUD · Eliminar persona",
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:8765/api/personas/101/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 204,
+      "respuesta": null
+    },
+    {
+      "escenario": "Detalle inexistente",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/personas/101/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 404,
+      "respuesta": {
+        "detail": "No Persona matches the given query."
+      }
+    },
+    {
+      "escenario": "Página 1 histórica ascendente",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/?page=1&ordering=id",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 25,
+        "next": "http://127.0.0.1:8765/api/intentos/?ordering=id&page=2",
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "fecha": "2026-12-08T13:37:27.997366-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 01)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 2,
+            "fecha": "2026-12-08T13:37:27.997738-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 02)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 3,
+            "fecha": "2026-12-08T13:37:27.998012-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 03)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 4,
+            "fecha": "2026-12-08T13:37:27.998292-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 04)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 5,
+            "fecha": "2026-12-08T13:37:27.998556-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 05)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 6,
+            "fecha": "2026-12-08T13:37:27.998820-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 06)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 7,
+            "fecha": "2026-12-08T13:37:27.999077-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 07)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 8,
+            "fecha": "2026-12-08T13:37:27.999337-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 08)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 9,
+            "fecha": "2026-12-08T13:37:27.999598-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 09)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 10,
+            "fecha": "2026-12-08T13:37:27.999854-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 10)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "Página 2 histórica ascendente",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/?page=2&ordering=id",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 25,
+        "next": "http://127.0.0.1:8765/api/intentos/?ordering=id&page=3",
+        "previous": "http://127.0.0.1:8765/api/intentos/?ordering=id",
+        "results": [
+          {
+            "id": 11,
+            "fecha": "2026-12-08T13:37:28.000121-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 11)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 12,
+            "fecha": "2026-12-08T13:37:28.000387-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 12)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 13,
+            "fecha": "2026-12-08T13:37:28.000650-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 13)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 14,
+            "fecha": "2026-12-08T13:37:28.000908-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 14)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 15,
+            "fecha": "2026-12-08T13:37:28.001167-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 15)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 16,
+            "fecha": "2026-12-08T13:37:28.001430-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 16)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 17,
+            "fecha": "2026-12-08T13:37:28.001687-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 17)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 18,
+            "fecha": "2026-12-08T13:37:28.001948-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 18)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 19,
+            "fecha": "2026-12-08T13:37:28.002211-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 19)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 20,
+            "fecha": "2026-12-08T13:37:28.002474-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 20)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "Página 1 histórica descendente",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/?page=1&ordering=-id",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 25,
+        "next": "http://127.0.0.1:8765/api/intentos/?ordering=-id&page=2",
+        "previous": null,
+        "results": [
+          {
+            "id": 25,
+            "fecha": "2026-12-08T13:37:28.003787-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 25)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 24,
+            "fecha": "2026-12-08T13:37:28.003527-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 24)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 23,
+            "fecha": "2026-12-08T13:37:28.003265-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 23)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 22,
+            "fecha": "2026-12-08T13:37:28.003002-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 22)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 21,
+            "fecha": "2026-12-08T13:37:28.002739-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 21)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 20,
+            "fecha": "2026-12-08T13:37:28.002474-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 20)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 19,
+            "fecha": "2026-12-08T13:37:28.002211-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 19)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 18,
+            "fecha": "2026-12-08T13:37:28.001948-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 18)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 17,
+            "fecha": "2026-12-08T13:37:28.001687-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 17)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          },
+          {
+            "id": 16,
+            "fecha": "2026-12-08T13:37:28.001430-03:00",
+            "acceso": 1,
+            "medio": "movil",
+            "resultado": "permitido",
+            "motivo": "Autorización vigente (semilla 16)",
+            "persona": 4,
+            "invitacion": null,
+            "solicitante": null,
+            "nombre_invitado": null
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "UID con JWT de residente se rechaza",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/uid/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 1,
+        "uid": "DEMO-ACTIVA"
+      },
+      "estado_http": 401,
+      "respuesta": {
+        "detail": "Credencial de lector ausente o inválida."
+      }
+    },
+    {
+      "escenario": "UID permitido",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/uid/",
+      "identidad": "Lector",
+      "cuerpo": {
+        "acceso": 1,
+        "uid": "DEMO-ACTIVA"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 26,
+        "resultado": "permitido",
+        "motivo": "Autorización vigente",
+        "acceso": {
+          "id": 1,
+          "nombre": "Portón vehicular"
+        }
+      }
+    },
+    {
+      "escenario": "Persistencia · UID permitido",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/26/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 26,
+        "fecha": "2026-12-08T13:39:20.576497-03:00",
+        "acceso": 1,
+        "medio": "uid",
+        "resultado": "permitido",
+        "motivo": "Autorización vigente",
+        "persona": 4,
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": null
+      }
+    },
+    {
+      "escenario": "UID denegado",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/uid/",
+      "identidad": "Lector",
+      "cuerpo": {
+        "acceso": 1,
+        "uid": "DEMO-BLOQUEADA"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 27,
+        "resultado": "denegado",
+        "motivo": "Credencial bloqueada"
+      }
+    },
+    {
+      "escenario": "Persistencia · UID denegado",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/27/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 27,
+        "fecha": "2026-12-08T13:39:20.604470-03:00",
+        "acceso": 1,
+        "medio": "uid",
+        "resultado": "denegado",
+        "motivo": "Credencial bloqueada",
+        "persona": 4,
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": null
+      }
+    },
+    {
+      "escenario": "Móvil permitido · trabajador sin vivienda",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/movil/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 1
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 28,
+        "resultado": "permitido",
+        "motivo": "Autorización vigente",
+        "acceso": {
+          "id": 1,
+          "nombre": "Portón vehicular"
+        }
+      }
+    },
+    {
+      "escenario": "Persistencia · Móvil permitido · trabajador sin vivienda",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/28/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 28,
+        "fecha": "2026-12-08T13:39:20.638452-03:00",
+        "acceso": 1,
+        "medio": "movil",
+        "resultado": "permitido",
+        "motivo": "Autorización vigente",
+        "persona": 4,
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": null
+      }
+    },
+    {
+      "escenario": "Móvil denegado · puerta sin permiso",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/movil/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 2
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 29,
+        "resultado": "denegado",
+        "motivo": "Sin permiso para este acceso"
+      }
+    },
+    {
+      "escenario": "Persistencia · Móvil denegado · puerta sin permiso",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/29/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 29,
+        "fecha": "2026-12-08T13:39:20.666011-03:00",
+        "acceso": 2,
+        "medio": "movil",
+        "resultado": "denegado",
+        "motivo": "Sin permiso para este acceso",
+        "persona": 4,
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": null
+      }
+    },
+    {
+      "escenario": "Fijar duración inicial de 30 minutos",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/terrenos/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 30
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "id": 1,
+        "nombre": "Condominio Demo",
+        "administrador": 1,
+        "duracion_invitaciones": 30
+      }
+    },
+    {
+      "escenario": "Residente sin autoridad para emitir",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/invitaciones/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 1,
+        "nombre_invitado": "Camila Soto"
+      },
+      "estado_http": 403,
+      "respuesta": {
+        "detail": "No puedes emitir una invitación para ese acceso."
+      }
+    },
+    {
+      "escenario": "Emitir invitación de 30 minutos",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/invitaciones/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 1,
+        "nombre_invitado": "Camila Soto"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "id": 1,
+        "nombre_invitado": "Camila Soto",
+        "solicitante": 2,
+        "acceso": 1,
+        "creada_en": "2026-12-08T13:39:20.717462-03:00",
+        "duracion_minutos": 30,
+        "vence_en": "2026-12-08T14:09:20.717462-03:00",
+        "estado": "vigente",
+        "codigo_qr": "[oculto]",
+        "link_qr": "http://127.0.0.1:8765/api/invitaciones/1/qr/"
+      }
+    },
+    {
+      "escenario": "Cambiar predeterminado a 45 minutos",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/terrenos/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 45
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "id": 1,
+        "nombre": "Condominio Demo",
+        "administrador": 1,
+        "duracion_invitaciones": 45
+      }
+    },
+    {
+      "escenario": "Emitir invitación nueva a 45 minutos",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/invitaciones/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 1,
+        "nombre_invitado": "Camila Soto"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "id": 2,
+        "nombre_invitado": "Camila Soto",
+        "solicitante": 2,
+        "acceso": 1,
+        "creada_en": "2026-12-08T13:39:20.747190-03:00",
+        "duracion_minutos": 45,
+        "vence_en": "2026-12-08T14:24:20.747190-03:00",
+        "estado": "vigente",
+        "codigo_qr": "[oculto]",
+        "link_qr": "http://127.0.0.1:8765/api/invitaciones/2/qr/"
+      }
+    },
+    {
+      "escenario": "Ajuste fuera del permiso",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/invitaciones/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 75
+      },
+      "estado_http": 403,
+      "respuesta": {
+        "detail": "Solo el administrador de ese terreno puede realizar esta operación."
+      }
+    },
+    {
+      "escenario": "Duración inválida",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/invitaciones/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 0
+      },
+      "estado_http": 400,
+      "respuesta": {
+        "duracion_minutos": [
+          "Asegúrese de que este valor es mayor o igual a 1."
+        ]
+      }
+    },
+    {
+      "escenario": "Ajustar invitación vigente",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/invitaciones/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 75
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "id": 1,
+        "nombre_invitado": "Camila Soto",
+        "solicitante": 2,
+        "acceso": 1,
+        "creada_en": "2026-12-08T13:39:20.717462-03:00",
+        "duracion_minutos": 75,
+        "vence_en": "2026-12-08T14:54:20.717462-03:00",
+        "estado": "vigente",
+        "codigo_qr": "[oculto]",
+        "link_qr": "http://127.0.0.1:8765/api/invitaciones/1/qr/"
+      }
+    },
+    {
+      "escenario": "Descargar imagen QR autorizada",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/invitaciones/1/qr/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "tipo": "image/png",
+        "bytes": 824
+      }
+    },
+    {
+      "escenario": "Imagen QR fuera del permiso",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/invitaciones/1/qr/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 404,
+      "respuesta": {
+        "detail": "No Invitacion matches the given query."
+      }
+    },
+    {
+      "escenario": "QR denegado · puerta equivocada",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/invitacion/",
+      "identidad": "pública",
+      "cuerpo": {
+        "acceso": 2,
+        "codigo_qr": "[oculto]"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 30,
+        "resultado": "denegado",
+        "motivo": "Invitación para otro acceso"
+      }
+    },
+    {
+      "escenario": "Persistencia · QR denegado · puerta equivocada",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/30/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 30,
+        "fecha": "2026-12-08T13:39:20.841962-03:00",
+        "acceso": 2,
+        "medio": "qr",
+        "resultado": "denegado",
+        "motivo": "Invitación para otro acceso",
+        "persona": null,
+        "invitacion": 1,
+        "solicitante": 2,
+        "nombre_invitado": "Camila Soto"
+      }
+    },
+    {
+      "escenario": "QR permitido · invitación vigente",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/invitacion/",
+      "identidad": "pública",
+      "cuerpo": {
+        "acceso": 1,
+        "codigo_qr": "[oculto]"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 31,
+        "resultado": "permitido",
+        "motivo": "Invitación vigente",
+        "acceso": {
+          "id": 1,
+          "nombre": "Portón vehicular"
+        },
+        "persona": {
+          "nombre": "Camila Soto",
+          "tipo": "invitado"
+        },
+        "invitacion_estado": "utilizada"
+      }
+    },
+    {
+      "escenario": "Persistencia · QR permitido · invitación vigente",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/31/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 31,
+        "fecha": "2026-12-08T13:39:20.870392-03:00",
+        "acceso": 1,
+        "medio": "qr",
+        "resultado": "permitido",
+        "motivo": "Invitación vigente",
+        "persona": null,
+        "invitacion": 1,
+        "solicitante": 2,
+        "nombre_invitado": "Camila Soto"
+      }
+    },
+    {
+      "escenario": "QR denegado · segundo canje",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/invitacion/",
+      "identidad": "pública",
+      "cuerpo": {
+        "acceso": 1,
+        "codigo_qr": "[oculto]"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 32,
+        "resultado": "denegado",
+        "motivo": "Invitación ya utilizada"
+      }
+    },
+    {
+      "escenario": "Persistencia · QR denegado · segundo canje",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/32/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 32,
+        "fecha": "2026-12-08T13:39:20.896466-03:00",
+        "acceso": 1,
+        "medio": "qr",
+        "resultado": "denegado",
+        "motivo": "Invitación ya utilizada",
+        "persona": null,
+        "invitacion": 1,
+        "solicitante": 2,
+        "nombre_invitado": "Camila Soto"
+      }
+    },
+    {
+      "escenario": "Invitación consumida conserva su estado",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/invitaciones/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 90
+      },
+      "estado_http": 409,
+      "respuesta": {
+        "detail": "La invitación debe estar vigente."
+      }
+    },
+    {
+      "escenario": "Revocar invitación",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/invitaciones/2/revocar/",
+      "identidad": "Bearer",
+      "cuerpo": {},
+      "estado_http": 200,
+      "respuesta": {
+        "id": 2,
+        "estado": "revocada"
+      }
+    },
+    {
+      "escenario": "QR denegado · revocación",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/invitacion/",
+      "identidad": "pública",
+      "cuerpo": {
+        "acceso": 1,
+        "codigo_qr": "[oculto]"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 33,
+        "resultado": "denegado",
+        "motivo": "Invitación revocada"
+      }
+    },
+    {
+      "escenario": "Persistencia · QR denegado · revocación",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/33/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 33,
+        "fecha": "2026-12-08T13:39:20.949233-03:00",
+        "acceso": 1,
+        "medio": "qr",
+        "resultado": "denegado",
+        "motivo": "Invitación revocada",
+        "persona": null,
+        "invitacion": 2,
+        "solicitante": 2,
+        "nombre_invitado": "Camila Soto"
+      }
+    },
+    {
+      "escenario": "QR denegado · código desconocido",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/invitacion/",
+      "identidad": "pública",
+      "cuerpo": {
+        "acceso": 1,
+        "codigo_qr": "[oculto]"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 34,
+        "resultado": "denegado",
+        "motivo": "Código QR desconocido"
+      }
+    },
+    {
+      "escenario": "Persistencia · QR denegado · código desconocido",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/34/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 34,
+        "fecha": "2026-12-08T13:39:20.975535-03:00",
+        "acceso": 1,
+        "medio": "qr",
+        "resultado": "denegado",
+        "motivo": "Código QR desconocido",
+        "persona": null,
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": null
+      }
+    },
+    {
+      "escenario": "Auditoría de duraciones",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/cambios-duracion/?ordering=-fecha",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "count": 2,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "terreno": 1,
+            "invitacion": 1,
+            "actor": 1,
+            "anterior": 30,
+            "nueva": 75,
+            "fecha": "2026-12-08T13:39:20.787997-03:00"
+          },
+          {
+            "id": 1,
+            "terreno": 1,
+            "invitacion": null,
+            "actor": 1,
+            "anterior": 30,
+            "nueva": 45,
+            "fecha": "2026-12-08T13:39:20.733416-03:00"
+          }
+        ]
+      }
+    },
+    {
+      "escenario": "Restaurar duración de demostración",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/terrenos/1/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 30
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "id": 1,
+        "nombre": "Condominio Demo",
+        "administrador": 1,
+        "duracion_invitaciones": 30
+      }
+    },
+    {
+      "escenario": "Emitir una invitación para vencer",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/invitaciones/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "acceso": 1,
+        "nombre_invitado": "Camila Soto"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "id": 3,
+        "nombre_invitado": "Camila Soto",
+        "solicitante": 2,
+        "acceso": 1,
+        "creada_en": "2026-12-08T13:39:52.099293-03:00",
+        "duracion_minutos": 30,
+        "vence_en": "2026-12-08T14:09:52.099293-03:00",
+        "estado": "vigente",
+        "codigo_qr": "[oculto]",
+        "link_qr": "http://127.0.0.1:8765/api/invitaciones/3/qr/"
+      }
+    },
+    {
+      "escenario": "Reducir el plazo a 1 minuto desde la emisión",
+      "metodo": "PATCH",
+      "url": "http://127.0.0.1:8765/api/invitaciones/3/duracion/",
+      "identidad": "Bearer",
+      "cuerpo": {
+        "duracion_minutos": 1
+      },
+      "estado_http": 200,
+      "respuesta": {
+        "id": 3,
+        "nombre_invitado": "Camila Soto",
+        "solicitante": 2,
+        "acceso": 1,
+        "creada_en": "2026-12-08T13:39:52.099293-03:00",
+        "duracion_minutos": 1,
+        "vence_en": "2026-12-08T13:40:52.099293-03:00",
+        "estado": "vigente",
+        "codigo_qr": "[oculto]",
+        "link_qr": "http://127.0.0.1:8765/api/invitaciones/3/qr/"
+      }
+    },
+    {
+      "escenario": "Canjear después de vence_en",
+      "metodo": "POST",
+      "url": "http://127.0.0.1:8765/api/accesos/invitacion/",
+      "identidad": "pública",
+      "cuerpo": {
+        "acceso": 1,
+        "codigo_qr": "[oculto]"
+      },
+      "estado_http": 201,
+      "respuesta": {
+        "intento_id": 35,
+        "resultado": "denegado",
+        "motivo": "Invitación vencida"
+      }
+    },
+    {
+      "escenario": "Evidencia del vencimiento",
+      "metodo": "GET",
+      "url": "http://127.0.0.1:8765/api/intentos/35/",
+      "identidad": "Bearer",
+      "cuerpo": null,
+      "estado_http": 200,
+      "respuesta": {
+        "id": 35,
+        "fecha": "2026-12-08T13:40:54.178429-03:00",
+        "acceso": 1,
+        "medio": "qr",
+        "resultado": "denegado",
+        "motivo": "Invitación vencida",
+        "persona": null,
+        "invitacion": 3,
+        "solicitante": 2,
+        "nombre_invitado": "Camila Soto"
+      }
+    }
+  ]
+}

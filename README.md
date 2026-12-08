@@ -62,4 +62,8 @@ Las pruebas usan una BD separada y verifican, entre otros escenarios, ambos canj
 
 ## AWS y repositorio
 
-[Guía de publicación en AWS](docs/AWS.md). La configuración propuesta ejecuta Django mediante Gunicorn en EC2, con Caddy para HTTPS y PostgreSQL en RDS. **URL pública de AWS pendiente.** Las evidencias incluidas corresponden a una ejecución local. El historial Git de esta entrega está disponible en el repositorio local.
+La API pública de demostración está disponible en [https://35.90.88.226/api/info/](https://35.90.88.226/api/info/). La [guía de AWS](docs/AWS.md) describe la instalación en EC2 con Caddy, Gunicorn y PostgreSQL. La [evidencia remota](docs/evidencia-aws.json) incluye las solicitudes verificadas y los registros persistidos.
+
+Usa `base_url=https://35.90.88.226` en la colección para consumir la API remota. En el Mac preparado, el archivo local `.env.aws` contiene los valores `demo_password` y `reader_key` de ese entorno. La ejecución local usa las credenciales de `.env`.
+
+El proyecto se gestiona en el [repositorio privado de GitHub](https://github.com/Hvsh-bit/SmartConnect).
