@@ -1,69 +1,35 @@
-# Publicación de SmartConnect en AWS
+# SmartConnect en AWS
 
-**Estado de la entrega.** La URL pública y la evidencia remota están pendientes. El procedimiento requiere una cuenta de AWS autorizada, un entorno de demostración y un dominio con DNS administrable.
+| Dato | Valor |
+|---|---|
+| URL base | [https://35.90.88.226](https://35.90.88.226) |
+| Información pública | [GET /api/info/](https://35.90.88.226/api/info/) |
+| Región | Oregón, us-west-2 |
+| Instancia | EC2 t3.micro, Ubuntu Server 24.04 LTS |
+| Proxy y certificado | Caddy y certificado público de Let's Encrypt para la IPv4 |
+| Aplicación | Django y Gunicorn en 127.0.0.1:8000 |
+| Base de datos | PostgreSQL en la misma instancia, mediante un socket Unix |
+| Código desplegado | `0b2e9638d6643b77f4e2db8083e0398aa7719337` |
 
-## Infraestructura
+## Topología y configuración
 
-1. Crea una instancia EC2 con Ubuntu 24.04 en una subred pública. Asocia una dirección estable y crea el registro DNS `A` del dominio que se usará en la demostración.
-2. Configura el grupo de seguridad de la instancia para recibir conexiones web en 80 y 443. Accede por Session Manager si está configurado o limita el puerto 22 a tu IP. Gunicorn escucha únicamente en `127.0.0.1:8000`.
-3. Configura PostgreSQL en Amazon RDS sin acceso público y en la misma VPC. Permite 5432 desde el grupo de seguridad de la instancia EC2. Prepara una BD y un usuario de aplicación con permisos sobre su esquema y las migraciones.
-4. Instala Python 3.12 con soporte para `venv` y Caddy desde las fuentes de paquetes correspondientes. Transfiere el código revisado a `/srv/smartconnect`, asigna ese directorio a un usuario de servicio sin privilegios y prepara `.venv` con `requirements.txt`. Excluye la base SQLite, la carpeta de dependencias local y el `.env` del Mac.
+La instalación de demostración usa una sola instancia. El grupo de seguridad permite 80 y 443 desde Internet y limita SSH a la IP usada para la instalación. El puerto de Gunicorn queda ligado a loopback. PostgreSQL escucha mediante socket Unix y autentica al usuario de servicio por identidad del sistema operativo. El volumen EBS raíz está cifrado.
 
-[Configuración de EC2 y RDS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/tutorial-connect-ec2-instance-to-rds-database.html) · [Instalación de Caddy](https://caddyserver.com/docs/install)
+Caddy escucha en 443 y redirige HTTP a HTTPS. La IPv4 pública se configura como SNI predeterminado para clientes que se conectan directamente por IP. Obtiene y renueva automáticamente un certificado para la IPv4 con el perfil `shortlived` de Let's Encrypt. Django reconoce HTTPS a través del proxy y se inicializa con `APP_ENV=production` y `DJANGO_DEBUG=0`. La aplicación usa un solo proceso de Gunicorn con cuatro hilos para compartir los límites por IP.
 
-## Configuración de Django
+El archivo `/srv/smartconnect/.env` contiene claves independientes de Django y JWT y la configuración de PostgreSQL. Está restringido a root y al grupo del servicio. El servidor tiene una base con datos ficticios y credenciales propias de demostración. Para usar Postman desde el Mac preparado, copia `base_url`, `demo_password` y `reader_key` del archivo local `.env.aws`, que queda fuera de Git.
 
-Crea `/srv/smartconnect/.env` con permisos 0600 y acceso del usuario del servicio. Usa `.env.example` como referencia. Define:
+[Certificados de IP de Let's Encrypt](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability) · [Proxy inverso de Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 
-- `APP_ENV=production`, `DJANGO_DEBUG=0` y `DJANGO_ALLOWED_HOSTS` igual al dominio, sin esquema.
-- `DJANGO_SECRET_KEY` y `JWT_SIGNING_KEY` con valores aleatorios distintos. Si activas semillas remotas, genera credenciales específicas para esa BD.
-- `POSTGRES_HOST` con el endpoint DNS de RDS, `POSTGRES_PORT=5432`, `POSTGRES_DB`, `POSTGRES_USER` y `POSTGRES_PASSWORD`.
-- `POSTGRES_SSLMODE=verify-full` y `POSTGRES_SSLROOTCERT` con el camino absoluto al [certificado de CA de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html).
-- `PROJECT_AUTHORS` con los nombres de los integrantes, separados por comas.
+## Reproducir la instalación
 
-Ejecuta como usuario del servicio y desde `/srv/smartconnect`:
+1. Crea una instancia Ubuntu Server 24.04 x86_64, con IPv4 pública, acceso por clave SSH y un volumen raíz cifrado. Habilita 80 y 443 y limita 22 a la IP del administrador.
+2. Empaqueta el commit a desplegar con `git archive --format=tar.gz --output=smartconnect-release.tar.gz HEAD` y transfiérelo a `/home/ubuntu/smartconnect-release.tar.gz` en la instancia. Transfiere también `deploy/instalar-ec2.sh`.
+3. Ejecuta `sudo bash instalar-ec2.sh <IPv4-pública> <hash-del-commit>`. El script instala las dependencias, prepara PostgreSQL, configura los servicios, aplica migraciones, carga las semillas de demostración y arranca Caddy. Valida la integridad del binario de Caddy antes de instalarlo.
+4. Comprueba que `curl --fail https://<IPv4-pública>/api/info/` devuelve 200 con validación del certificado habilitada. Consulta `sudo systemctl status smartconnect caddy postgresql` para revisar el estado de los servicios.
 
-```bash
-.venv/bin/python manage.py check --deploy --fail-level WARNING
-.venv/bin/python manage.py migrate --noinput
-```
+La IPv4 asignada puede cambiar si se detiene y vuelve a iniciar la instancia. En ese caso, actualiza `DJANGO_ALLOWED_HOSTS`, el sitio TLS de Caddy y el `base_url` que utilices para las pruebas.
 
-En una BD dedicada a datos ficticios de evaluación puedes configurar `DEMO_PASSWORD`, `DEMO_READER_KEY` y ejecutar `.venv/bin/python manage.py seed_demo --confirmar-demo`. Mantén las credenciales en el entorno privado de demostración.
+## Pruebas desde AWS
 
-## Gunicorn y HTTPS
-
-Ejemplo de unidad systemd `/etc/systemd/system/smartconnect.service`. Crea antes el usuario Linux `smartconnect` y verifica que tenga permisos sobre la aplicación.
-
-```ini
-[Unit]
-Description=SmartConnect
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-User=smartconnect
-WorkingDirectory=/srv/smartconnect
-ExecStart=/srv/smartconnect/.venv/bin/gunicorn --no-control-socket --workers 1 --threads 4 --bind 127.0.0.1:8000 smartconnect.wsgi:application
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Aplica `sudo systemctl daemon-reload` y `sudo systemctl enable --now smartconnect`. En `/etc/caddy/Caddyfile`, sustituye el dominio por el real:
-
-```caddyfile
-api.smartconnect.example {
-    reverse_proxy 127.0.0.1:8000
-}
-```
-
-Valida `sudo caddy validate --config /etc/caddy/Caddyfile` y recarga Caddy con `sudo systemctl reload caddy`. Django reconoce HTTPS mediante el encabezado del proxy de confianza. El único proceso de Gunicorn comparte la caché de los límites entre sus hilos. Si se amplía a varios procesos o instancias, configura antes una caché compartida o un limitador en el borde.
-
-[HTTPS automático de Caddy](https://caddyserver.com/docs/automatic-https) · [Encabezados del proxy inverso](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) · [Lista de verificación de Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
-
-## Evidencia remota para la entrega
-
-Verifica `https://<dominio>/api/info/` y usa la URL HTTPS como `base_url` de la colección. Ejecuta autenticación, renovación, CRUD, asignación, paginación y los seis ingresos. Para cada ingreso conserva la solicitud y la respuesta, luego consulta el `intento_id` con la cuenta administradora y registra su evidencia. Incluye puerta equivocada, revocación y vencimiento. Para un vencimiento remoto reproducible, ajusta una invitación a 1 minuto y espera a que pase su `vence_en`.
-
-Incorpora al informe la URL verificada, las capturas redactadas y el hash del código revisado. Oculta contraseñas, JWT, la clave del lector y códigos QR. Publica el proyecto en el repositorio acordado, revisa la rama en un pull request y registra el vínculo del repositorio y los aportes reales.
+Se incluye la [evidencia HTTP remota](evidencia-aws.json) y la [captura de la ruta pública](capturas/aws-info.png). Se verificaron 60 solicitudes con 122 aserciones mediante Newman, además de dos canjes HTTPS simultáneos para una misma invitación. El historial confirma que los intentos quedaron persistidos en PostgreSQL.
